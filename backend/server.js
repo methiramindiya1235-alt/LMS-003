@@ -7,27 +7,28 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Home route
+// Home API
 app.get('/', (req, res) => {
     res.json({
         message: 'Smart Tuition Manager Backend is running!'
     });
 });
 
-// Test database connection
+// Database connection test
 app.get('/api/db-check', async (req, res) => {
 
     try {
-        const [result] = await db.query('SELECT 1 AS result');
+        const [result] = await db.query(
+            'SELECT DATABASE() AS database_name'
+        );
 
         res.status(200).json({
             success: true,
-            message: 'MySQL database connected successfully!',
-            database_test: result[0]
+            message: 'Database connected successfully!',
+            database: result[0].database_name
         });
 
     } catch (error) {
@@ -44,6 +45,18 @@ app.get('/api/db-check', async (req, res) => {
 // Start server
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
+
     console.log(`Server running on http://localhost:${PORT}`);
+
+    try {
+        const connection = await db.getConnection();
+
+        console.log('MySQL connected successfully!');
+
+        connection.release();
+
+    } catch (error) {
+        console.error('MySQL connection failed:', error.message);
+    }
 });
