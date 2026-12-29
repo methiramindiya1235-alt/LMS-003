@@ -1,0 +1,113 @@
+/* STUDENT PORTAL — shared visual system for every student page */
+.student-layout { min-height: 100vh; background: #f6f7fc; color: #202744; }
+.student-content { max-width: 1500px; padding: clamp(18px, 3vw, 42px); background: transparent; }
+.student-navbar { min-height: 78px; padding: 12px clamp(14px, 3vw, 42px); gap: 18px; background: #fff; border-bottom: 1px solid #e9ebf4; box-shadow: 0 4px 18px #1e245008; }
+.student-logo-icon { border-radius: 12px; background: linear-gradient(135deg,#5148d9,#8178f4); box-shadow: 0 7px 16px #5148d933; }
+.student-navbar-brand h2 { color: #202744; font-size: 16px; }
+.student-navbar-menu { border: 0; border-radius: 12px; background: #f7f7fc; box-shadow: none; gap: 3px; }
+.student-nav-link { padding: 10px 13px; border-radius: 8px; font-size: 12px; color: #59627b; }
+.student-nav-link:hover { background: #eeedff; color: #5148d9; }
+.student-nav-link.active { background: #5148d9; color: #fff; box-shadow: 0 5px 12px #5148d933; }
+.student-logout-btn { background: #fff2e8; color: #d66a16; border-radius: 8px; }
+.student-logout-btn:hover { background: #e77b25; }
+
+.student-dashboard, .growth-page, .student-classes-page, .student-timetable-page, .student-payments-page, .student-materials-page, .student-results-page, .student-profile-page { width: 100%; max-width: 1240px; margin: 0 auto; color: #202744; }
+.student-welcome, .growth-heading, .student-classes-header, .student-timetable-header, .student-payments-header, .student-materials-header, .student-results-header, .student-profile-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 26px; }
+.student-welcome h1, .growth-heading h1, .student-classes-header h1, .student-timetable-header h1, .student-payments-header h1, .student-materials-header h1, .student-results-header h1, .student-profile-header h1 { color: #202744; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.8px; }
+.student-welcome p, .growth-heading p, .student-classes-header p, .student-timetable-header p, .student-payments-header p, .student-materials-header p, .student-results-header p, .student-profile-header p { color: #788199; font-size: 13px; margin-top: 7px; }
+.student-date { padding: 10px 14px; border: 1px solid #e8e9f2; border-radius: 9px; background: white; color: #5e6680; font-size: 12px; }
+.student-stats-grid, .growth-summary, .student-classes-stats, .student-materials-stats, .student-results-stats, .student-timetable-stats, .student-payment-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+.student-stat-card, .growth-card, .student-classes-stat, .student-material-stat, .student-result-stat, .student-timetable-stat, .student-payment-stat { min-width: 0; padding: 20px; background: white; border: 1px solid #eaebf3; border-radius: 13px; box-shadow: 0 8px 24px #20254b08; }
+.student-stat-card h3, .growth-card span, .student-stat-card p { color: #778098; font-size: 12px; }
+.student-stat-card h2, .growth-card h2 { margin: 8px 0 4px; color: #242b4a; font-size: 27px; }
+.student-stat-icon, .student-classes-stat-icon, .student-material-stat-icon, .student-result-stat-icon { border-radius: 11px; }
+.student-dashboard-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px; }
+.student-dashboard-card, .growth-section, .student-profile-section { min-width: 0; padding: 22px; background: white; border: 1px solid #eaebf3; border-radius: 13px; box-shadow: 0 8px 24px #20254b08; }
+.student-section-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 17px; }
+.student-section-header h2, .growth-section h2 { color: #242b4a; font-size: 17px; }
+.student-section-header p, .growth-section > p { color: #8991a5; font-size: 12px; margin-top: 5px; }
+.student-section-header a { color: #5148d9; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.student-class-item, .student-lesson-item, .student-announcement-item { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-bottom: 1px solid #f0f1f6; }
+.student-class-item:last-child, .student-lesson-item:last-child, .student-announcement-item:last-child { border-bottom: 0; }
+.student-class-info h3, .student-lesson-info h3, .student-announcement-info h3 { color: #303853; font-size: 13px; }
+.student-class-info p, .student-lesson-info p, .student-announcement-info p { color: #788199; font-size: 12px; margin: 4px 0; }
+.student-class-info span, .student-lesson-info span, .student-announcement-info span { color: #9aa1b2; font-size: 11px; }
+.student-class-status { margin-left: auto; padding: 5px 9px; border-radius: 20px; background: #eaf8f1; color: #19845a; font-size: 10px; }
+.student-class-icon, .student-announcement-icon { flex: 0 0 39px; height: 39px; display: grid; place-items: center; border-radius: 10px; }
+.student-lesson-date { flex: 0 0 52px; padding: 8px 4px; text-align: center; border-radius: 9px; background: #f0efff; color: #5148d9; font-size: 10px; }
+.student-lesson-date strong { display: block; font-size: 17px; }
+
+/* Growth page */
+.growth-summary { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.growth-card { background: linear-gradient(145deg,#fff,#fafaff); }
+.growth-card h2 { color: #5148d9; font-size: 30px; }
+.growth-section { margin-top: 19px; }
+.growth-chart { display: grid; gap: 16px; margin-top: 22px; }
+.growth-chart-row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(100px, 2.2fr) 55px; align-items: center; gap: 15px; }
+.growth-chart-label strong, .growth-chart-value { color: #303853; font-size: 12px; }
+.growth-chart-label small { display: block; color: #9299aa; font-size: 10px; margin-top: 4px; }
+.growth-chart-track, .growth-chart-fill { height: 10px; border-radius: 20px; }
+.growth-chart-track { overflow: hidden; background: #eeeff6; }
+.growth-chart-fill { background: linear-gradient(90deg,#5148d9,#8e87ff); }
+.growth-chart-value { text-align: right; }
+.growth-empty { padding: 20px; color: #858da2; font-size: 13px; background: #f8f8fc; border-radius: 9px; margin-top: 15px; }
+.growth-feedback { padding: 16px; margin-top: 12px; background: #f8f8ff; border-left: 3px solid #5148d9; border-radius: 8px; }
+.growth-feedback strong { color: #343b58; font-size: 13px; }
+.growth-feedback p { color: #68718a; font-size: 13px; line-height: 1.6; margin: 7px 0; }
+.growth-feedback small { color: #9299aa; font-size: 11px; }
+
+/* All student page tables, forms, filters, modals and controls */
+.student-content table, .student-content .growth-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.student-content th { background: #f5f5fb; color: #68718a; font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+.student-content td { color: #4a536c; font-size: 12px; }
+.student-content th, .student-content td { padding: 13px 15px; border-bottom: 1px solid #eceef5; text-align: left; }
+.student-content button, .student-content select, .student-content input, .student-content textarea { font: inherit; }
+.student-content button { transition: .2s ease; }
+.student-content input, .student-content select, .student-content textarea { max-width: 100%; border: 1px solid #e0e3ed; border-radius: 8px; padding: 10px 12px; background: #fff; color: #303853; }
+.student-content button:not(.student-nav-link) { border-radius: 8px; }
+.student-content [class*="toolbar"], .student-content [class*="filters"], .student-content [class*="filter"] { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.student-content [class*="table-wrapper"], .student-content [class*="table-container"], .student-content .growth-table-wrapper { width: 100%; overflow-x: auto; border: 1px solid #eceef5; border-radius: 10px; }
+.student-content [class*="card"], .student-content [class*="section"] { min-width: 0; }
+.student-content [class*="modal-overlay"] { padding: 18px; }
+.student-content [class*="modal"] { max-width: min(620px, 100%); max-height: 88vh; overflow: auto; border-radius: 14px; }
+.student-content [class*="empty"] { color: #7c849a; }
+.student-profile-fields, .student-profile-fields-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.student-profile-field { min-width: 0; }
+
+@media (max-width: 1180px) {
+  .student-navbar { flex-wrap: wrap; justify-content: space-between; }
+  .student-navbar-menu { order: 3; flex: 1 0 100%; max-width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .student-stats-grid, .student-classes-stats, .student-materials-stats, .student-results-stats, .student-timetable-stats, .student-payment-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .student-content { padding: 19px 14px; }
+  .student-dashboard-grid { grid-template-columns: 1fr; }
+  .growth-summary { grid-template-columns: 1fr; }
+  .student-profile-fields, .student-profile-fields-grid { grid-template-columns: 1fr; }
+  .student-dashboard-card, .growth-section { padding: 17px; }
+  .growth-chart-row { grid-template-columns: 1fr 2fr 48px; gap: 9px; }
+}
+@media (max-width: 520px) {
+  .student-navbar { padding: 10px 12px; }
+  .student-navbar-menu { border-radius: 9px; }
+  .student-nav-link { padding: 9px 11px; font-size: 11px; }
+  .student-navbar-user { display: none; }
+  .student-stats-grid, .student-classes-stats, .student-materials-stats, .student-results-stats, .student-timetable-stats, .student-payment-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .student-stat-card, .growth-card, .student-classes-stat, .student-material-stat, .student-result-stat, .student-timetable-stat, .student-payment-stat { padding: 14px; }
+  .student-stat-card h2, .growth-card h2 { font-size: 23px; }
+  .student-welcome h1 { font-size: 24px; }
+  .growth-chart-row { grid-template-columns: 1fr; gap: 7px; }
+  .growth-chart-value { text-align: left; }
+}
+
+/* Student dashboard growth preview replacing the former attendance overview */
+.student-growth-preview-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.student-growth-average { display: flex; flex-direction: column; justify-content: center; padding: 17px; border-radius: 11px; background: #f1f0ff; }
+.student-growth-average span, .student-growth-average small { color: #777d98; font-size: 11px; }
+.student-growth-average strong { color: #5148d9; font-size: 32px; margin: 8px 0 3px; }
+.student-growth-preview-details { display: grid; align-content: center; gap: 15px; }
+.student-growth-preview-details div { display: flex; flex-direction: column; gap: 5px; }
+.student-growth-preview-details span { color: #8991a5; font-size: 11px; }
+.student-growth-preview-details strong { color: #303853; font-size: 13px; }
+.student-growth-view-button { display: inline-flex; width: fit-content; padding: 10px 14px; border-radius: 8px; background: #5148d9; color: white; font-size: 12px; font-weight: 700; text-decoration: none; }
+@media (max-width: 520px) { .student-growth-preview-body { grid-template-columns: 1fr; } }

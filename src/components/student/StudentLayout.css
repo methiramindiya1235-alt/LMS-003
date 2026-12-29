@@ -1,0 +1,23 @@
+
+.student-layout {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+.student-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .student-content {
+    padding: 18px 15px;
+  }
+}
