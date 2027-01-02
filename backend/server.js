@@ -62,6 +62,6 @@ app.listen(PORT, async () => {
         connection.release();
 
     } catch (error) {
-        console.error('MySQL connection failed:', error.message);
+        console.error('MySQL connection failed:', error);   
     }
 });

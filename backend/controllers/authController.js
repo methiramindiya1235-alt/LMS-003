@@ -1,8 +1,12 @@
 
 import db from '../config/database.js';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
-// Common registration function
+// ==========================================
+// COMMON REGISTRATION FUNCTION
+// ==========================================
+
 const createAccount = async (req, res, role) => {
     const {
         full_name,
@@ -20,10 +24,12 @@ const createAccount = async (req, res, role) => {
         });
     }
 
-    // 2. Validate input
-    if (typeof full_name !== 'string' ||
+    // 2. Validate input types
+    if (
+        typeof full_name !== 'string' ||
         typeof email !== 'string' ||
-        typeof password !== 'string') {
+        typeof password !== 'string'
+    ) {
         return res.status(400).json({
             success: false,
             message: 'Invalid input.'
@@ -47,15 +53,17 @@ const createAccount = async (req, res, role) => {
         });
     }
 
-    if (password.length < 8 ||
-        Buffer.byteLength(password, 'utf8') > 72) {
+    if (
+        password.length < 8 ||
+        Buffer.byteLength(password, 'utf8') > 72
+    ) {
         return res.status(400).json({
             success: false,
             message: 'Password must be at least 8 characters and no more than 72 bytes.'
         });
     }
 
-    // 3. Hash the password
+    // 3. Hash password
     let passwordHash;
 
     try {
@@ -107,7 +115,7 @@ const createAccount = async (req, res, role) => {
             );
         }
 
-        // 7. Save both inserts together
+        // 7. Commit transaction
         await connection.commit();
 
         return res.status(201).json({
@@ -123,7 +131,6 @@ const createAccount = async (req, res, role) => {
 
     } catch (error) {
 
-        // Undo changes if registration fails
         if (connection) {
             await connection.rollback();
         }
@@ -149,12 +156,118 @@ const createAccount = async (req, res, role) => {
     }
 };
 
-// Student registration
+// ==========================================
+// STUDENT REGISTRATION
+// ==========================================
+
 export const registerStudent = (req, res) => {
     return createAccount(req, res, 'student');
 };
 
-// Teacher registration
+// ==========================================
+// TEACHER REGISTRATION
+// ==========================================
+
 export const registerTeacher = (req, res) => {
     return createAccount(req, res, 'teacher');
+};
+
+// ==========================================
+// STUDENT & TEACHER LOGIN
+// ==========================================
+
+export const login = async (req, res) => {
+
+    const { email, password } = req.body;
+
+    if (
+        typeof email !== 'string' ||
+        typeof password !== 'string' ||
+        !email.trim() ||
+        !password
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: 'Email and password are required.'
+        });
+    }
+
+    try {
+        const cleanEmail = email.trim().toLowerCase();
+
+        // Find user
+        const [users] = await db.execute(
+            `SELECT user_id, full_name, email,
+                    password_hash, role
+             FROM users
+             WHERE email = ?`,
+            [cleanEmail]
+        );
+
+        if (users.length === 0) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid email or password.'
+            });
+        }
+
+        const user = users[0];
+
+        // Compare password
+        const passwordMatch = await bcrypt.compare(
+            password,
+            user.password_hash
+        );
+
+        if (!passwordMatch) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid email or password.'
+            });
+        }
+
+        // Check JWT secret
+        if (!process.env.JWT_SECRET) {
+            console.error('JWT_SECRET is missing.');
+
+            return res.status(500).json({
+                success: false,
+                message: 'Authentication configuration error.'
+            });
+        }
+
+        // Generate JWT token
+        const token = jwt.sign(
+            {
+                user_id: user.user_id,
+                role: user.role
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: '1d'
+            }
+        );
+
+        // Login success
+        return res.status(200).json({
+            success: true,
+            message: 'Login successful.',
+            token: token,
+            user: {
+                user_id: user.user_id,
+                full_name: user.full_name,
+                email: user.email,
+                role: user.role
+            }
+        });
+
+    } catch (error) {
+
+        console.error('Login error:', error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Login failed.'
+        });
+    }
 };
